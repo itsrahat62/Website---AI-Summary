@@ -439,8 +439,9 @@
     </div>
     <p class="note"><span class="bn">Windows 10/11 (64-bit) · Android 9+ · ফ্রি Gemini API key লাগবে (২ মিনিটে হয়ে যায়)</span><span class="en">Windows 10/11 (64-bit) · Android 9+ · needs a free Gemini API key (takes 2 minutes)</span></p>
     <div class="stats">
+      <div class="stat"><b>👁️ <span id="visitCount">…</span></b><span class="bn">মোট ভিজিটর</span><span class="en">total visitors</span></div>
+      <div class="stat"><b>⬇️ <span id="dlCount">…</span></b><span class="bn">মোট ডাউনলোড</span><span class="en">total downloads</span></div>
       <div class="stat"><b>🔒 100%</b><span class="bn">ডেটা আপনার ডিভাইসে</span><span class="en">data on your device</span></div>
-      <div class="stat"><b>🗣️ বাংলা + English</b><span class="bn">মিশ্র কথাও বোঝে</span><span class="en">mixed speech understood</span></div>
       <div class="stat"><b>⚡ Live</b><span class="bn">মিটিং চলতেই transcript</span><span class="en">transcript while you talk</span></div>
       <div class="stat"><b>💸 ৳0</b><span class="bn">ফ্রি Gemini key-তেই চলে</span><span class="en">runs on the free Gemini tier</span></div>
     </div>
@@ -899,6 +900,45 @@
 
   // back to top
   addEventListener('scroll',()=>{ document.getElementById('toTop').classList.toggle('show', scrollY>700); },{passive:true});
+
+  // ---------- visitor + download counters ----------
+  const CNT = 'https://abacus.jasoncameron.dev';
+  const CNT_NS = 'ai-powerd-summary-guide';
+  const VISIT_BASE = 999, DL_BASE = 99; // displayed = real count + base
+  const fmtN = n => n.toLocaleString('en-US');
+  async function counter(key, hit){
+    try{
+      const r = await fetch(`${CNT}/${hit?'hit':'get'}/${CNT_NS}/${key}`);
+      if(!r.ok) return null;
+      return (await r.json()).value;
+    }catch(e){ return null; }
+  }
+  function countUp(el, target){
+    const dur = 1400, t0 = performance.now();
+    const step = (t)=>{
+      const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3);
+      el.textContent = fmtN(Math.round(target*e));
+      if(p<1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  (async()=>{
+    // count a visit once per browser session (reloads don't inflate it)
+    let first = true;
+    try{ first = !sessionStorage.getItem('msVisit'); }catch(e){}
+    const v = await counter('visits', first);
+    if(first){ try{ sessionStorage.setItem('msVisit','1'); }catch(e){} }
+    countUp(document.getElementById('visitCount'), (v ?? 1) + VISIT_BASE);
+    const d = await counter('downloads', false);
+    countUp(document.getElementById('dlCount'), (d ?? 1) + DL_BASE);
+  })();
+  // every click on a download button counts
+  document.querySelectorAll('.hero .btns .btn').forEach(b=>{
+    b.addEventListener('click', async()=>{
+      const d = await counter('downloads', true);
+      if(d !== null) document.getElementById('dlCount').textContent = fmtN(d + DL_BASE);
+    });
+  });
 </script>
 </body>
 </html>

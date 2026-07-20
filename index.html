@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meeting Summary — User Guide</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>" />
+<meta name="description" content="Meeting Summary (PC + Android) — AI meeting recorder, transcript & summary. Full user guide / ব্যবহার নির্দেশিকা।" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070b16; --bg2:#0b1224; --card:rgba(21,31,56,.72); --card-solid:#151f38; --card2:#1b2748;
+    --border:rgba(125,155,225,.16); --border2:rgba(125,155,225,.30);
+    --text:#eaeffb; --muted:#98a6c8; --dim:#6b7899;
+    --accent:#5b8cff; --accent2:#9d6bff; --green:#3ddc84; --red:#ff5468; --amber:#ffb454;
+    --grad:linear-gradient(135deg,#4d7dff,#8b5cf6);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Hind Siliguri','Inter','Segoe UI','Noto Sans Bengali',sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.8; font-size:16.5px;
+    overflow-x:hidden;
+  }
+  body.en .bn{display:none!important}
+  body:not(.en) .en{display:none!important}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ---------- reveal on scroll ---------- */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+  @keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+  @keyframes ringpulse{
+    0%{box-shadow:0 0 0 9px rgba(255,84,104,.14),0 14px 34px rgba(224,48,80,.5)}
+    50%{box-shadow:0 0 0 18px rgba(255,84,104,.05),0 14px 34px rgba(224,48,80,.5)}
+    100%{box-shadow:0 0 0 9px rgba(255,84,104,.14),0 14px 34px rgba(224,48,80,.5)}
+  }
+  @keyframes glowmove{from{transform:translateX(-30%) }to{transform:translateX(30%)}}
+
+  /* ---------- top nav ---------- */
+  nav.top{
+    position:sticky;top:0;z-index:90;
+    background:rgba(7,11,22,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.top .inner{max-width:1080px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:14px}
+  nav.top .logo{font-weight:800;font-size:17px;white-space:nowrap;letter-spacing:-.2px}
+  nav.top .logo .grad{background:linear-gradient(90deg,#7da3ff,#c19bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav.top .links{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+  nav.top .links::-webkit-scrollbar{display:none}
+  nav.top .links a{color:var(--muted);font-size:13.5px;padding:7px 12px;border-radius:99px;white-space:nowrap;transition:.2s}
+  nav.top .links a:hover{color:var(--text);text-decoration:none}
+  nav.top .links a.on{color:#fff;background:linear-gradient(135deg,rgba(77,125,255,.35),rgba(139,92,246,.35));border:1px solid var(--border2)}
+  .langswitch{
+    display:inline-flex;align-items:center;gap:2px;flex-shrink:0;
+    border:1px solid var(--border2);background:var(--card);border-radius:99px;padding:3px;
+    cursor:pointer;user-select:none;
+  }
+  .langswitch:hover{border-color:var(--accent)}
+  .langswitch .opt{
+    padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600;color:var(--muted);
+    transition:.25s;white-space:nowrap;
+  }
+  body:not(.en) .langswitch .bnopt,
+  body.en .langswitch .enopt{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(91,110,255,.35)}
+
+  /* ---------- hero ---------- */
+  header.hero{position:relative;overflow:hidden;text-align:center;padding:96px 22px 78px}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;animation:float 14s ease-in-out infinite alternate}
+  .blob.b1{width:520px;height:520px;background:#2b4ecf;top:-220px;left:-120px}
+  .blob.b2{width:460px;height:460px;background:#6d3fd4;top:-160px;right:-140px;animation-delay:-6s}
+  .blob.b3{width:300px;height:300px;background:#1a6f8f;bottom:-200px;left:38%;animation-delay:-3s;opacity:.35}
+  @keyframes float{from{transform:translateY(0) scale(1)}to{transform:translateY(46px) scale(1.08)}}
+  .hero .inner{position:relative;z-index:2}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--border2);background:rgba(21,31,56,.6);backdrop-filter:blur(8px);
+    padding:6px 16px;border-radius:99px;font-size:13px;color:var(--muted);margin-bottom:22px;
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  .hero h1{font-size:clamp(32px,5.8vw,58px);font-weight:800;letter-spacing:-1px;line-height:1.22;margin-bottom:14px}
+  .hero h1 .grad{background:linear-gradient(90deg,#7da3ff,#c19bff,#7da3ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .hero p.sub{color:var(--muted);max-width:660px;margin:0 auto 34px;font-size:18px}
+  .hero .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 28px;border-radius:15px;font-weight:700;font-size:15.5px;
+    border:1px solid var(--border2);transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-3px);text-decoration:none}
+  .btn{position:relative;overflow:hidden}
+  .btn::after{
+    content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);
+    transform:skewX(-20deg);transition:left .5s ease;
+  }
+  .btn:hover::after{left:130%}
+  .btn.primary{background:var(--grad);color:#fff;border:none;box-shadow:0 10px 34px rgba(91,110,255,.4)}
+  .btn.primary:hover{box-shadow:0 14px 44px rgba(91,110,255,.55)}
+  .btn.ghost{background:var(--card);color:var(--text);backdrop-filter:blur(8px)}
+  /* hero entrance */
+  .hero .badge{animation:rise .7s ease both .05s}
+  .hero h1{animation:rise .8s ease both .15s}
+  .hero p.sub{animation:rise .8s ease both .3s}
+  .hero .btns{animation:rise .8s ease both .45s}
+  .hero .note{animation:rise .8s ease both .55s}
+  .hero .stats{animation:rise .9s ease both .65s}
+  .hero .note{color:var(--dim);font-size:13px;margin-top:20px}
+  .stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+  .stat{
+    border:1px solid var(--border);background:rgba(21,31,56,.55);backdrop-filter:blur(8px);
+    border-radius:14px;padding:12px 22px;font-size:14px;color:var(--muted);
+    transition:transform .25s, border-color .25s;
+  }
+  .stat:hover{transform:translateY(-4px);border-color:var(--border2)}
+  .stat b{display:block;color:var(--text);font-size:16px}
+
+  /* ---------- sections ---------- */
+  section{padding:70px 0;position:relative}
+  section.alt{background:var(--bg2)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:10px;
+  }
+  .eyebrow::before{content:'';width:26px;height:2px;background:var(--grad);border-radius:2px}
+  h2.sec{font-size:clamp(24px,3.6vw,34px);font-weight:800;letter-spacing:-.5px;margin-bottom:10px}
+  p.lead{color:var(--muted);margin-bottom:34px;max-width:780px;font-size:16.5px}
+
+  .grid{display:grid;gap:16px}
+  .grid.c3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .grid.c2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px;backdrop-filter:blur(8px);transition:border-color .25s, transform .25s;
+  }
+  .card:hover{border-color:var(--border2);transform:translateY(-3px)}
+  .card h3{font-size:17px;margin-bottom:9px;display:flex;align-items:center;gap:10px}
+  .card h3 .em{
+    width:38px;height:38px;border-radius:11px;flex-shrink:0;font-size:19px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,rgba(91,140,255,.22),rgba(157,107,255,.22));
+    border:1px solid var(--border);
+  }
+  .card p,.card li{color:var(--muted);font-size:15px}
+  .card ul{padding-left:20px;margin-top:6px}
+  .card li{margin-bottom:6px}
+  .card b,.card strong{color:var(--text);font-weight:600}
+
+  /* timeline steps */
+  .timeline{display:grid;gap:0;position:relative;max-width:820px}
+  .tstep{display:flex;gap:20px;padding-bottom:30px;position:relative}
+  .tstep:last-child{padding-bottom:0}
+  .tstep::before{
+    content:'';position:absolute;left:23px;top:52px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,var(--border2),transparent);
+  }
+  .tstep:last-child::before{display:none}
+  .tnum{
+    width:48px;height:48px;border-radius:15px;flex-shrink:0;
+    background:var(--grad);color:#fff;font-weight:800;font-size:19px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 22px rgba(91,110,255,.35);
+  }
+  .tstep h4{font-size:17.5px;margin-bottom:4px;padding-top:8px}
+  .tstep p{color:var(--muted);font-size:15px}
+  .tstep p b{color:var(--text)}
+  kbd,.chip{
+    background:var(--card2);border:1px solid var(--border);border-radius:7px;
+    padding:1.5px 9px;font-size:13px;color:var(--text);white-space:nowrap
+  }
+
+  /* platform banner */
+  .platform{
+    display:flex;align-items:center;gap:18px;margin-bottom:34px;
+    background:linear-gradient(135deg,rgba(77,125,255,.14),rgba(139,92,246,.12));
+    border:1px solid var(--border2);border-radius:20px;padding:22px 26px;
+  }
+  .platform .big{
+    font-size:30px;width:60px;height:60px;border-radius:17px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--grad);box-shadow:0 10px 26px rgba(91,110,255,.35);
+  }
+  .platform .t{font-weight:800;font-size:20px}
+  .platform .d{color:var(--muted);font-size:14.5px}
+
+  /* ================= MOCKUPS ================= */
+  .demo{margin:30px 0 14px}
+  .demo .shots{
+    display:flex;flex-direction:column;gap:26px;align-items:center;
+    border:1px solid var(--border);border-radius:26px;padding:40px 28px;
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(560px 300px at 18% 0%,rgba(91,140,255,.13),transparent 62%),
+      radial-gradient(560px 300px at 85% 100%,rgba(157,107,255,.11),transparent 62%),
+      rgba(13,20,36,.55);
+  }
+  .demo .shots::before{
+    content:'';position:absolute;top:-120px;left:20%;width:60%;height:200px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(91,140,255,.16),transparent);
+    animation:glowmove 9s ease-in-out infinite alternate;pointer-events:none;
+  }
+  .demo .shots > *{position:relative;z-index:1}
+  .pcwin, .phone{animation:floaty 5.5s ease-in-out infinite alternate}
+  .widgetpill{animation:floaty 5.5s ease-in-out infinite alternate;animation-delay:-2.8s}
+
+  /* numbered badge */
+  .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:22px;height:22px;border-radius:50%;flex-shrink:0;
+    background:var(--grad);color:#fff;font-size:12.5px;font-weight:800;font-style:normal;
+    box-shadow:0 0 0 3px rgba(91,110,255,.25);
+    margin-left:auto;
+  }
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:20px}
+  @media(max-width:760px){.legend{grid-template-columns:1fr}}
+  .legend .li{
+    display:flex;gap:13px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 17px;
+  }
+  .legend .li .n{margin:3px 0 0}
+  .legend .li p{font-size:14.5px;color:var(--muted);line-height:1.7}
+  .legend .li p b{color:var(--text)}
+
+  /* PC window frame */
+  .pcwin{
+    width:100%;max-width:760px;
+    background:#0d1424;border:1px solid var(--border2);border-radius:18px;overflow:hidden;
+    box-shadow:0 34px 80px rgba(0,0,0,.55);font-size:14px;
+  }
+  .pcwin .tbar{
+    display:flex;align-items:center;gap:8px;padding:11px 15px;
+    background:#0a101e;border-bottom:1px solid var(--border);
+  }
+  .pcwin .tbar .c{width:12px;height:12px;border-radius:50%}
+  .pcwin .tbar .r{background:#ff5f57}.pcwin .tbar .y{background:#febc2e}.pcwin .tbar .g{background:#28c840}
+  .pcwin .tbar span{color:var(--dim);font-size:13px;margin-left:8px}
+  .pcwin .body{display:flex;min-height:360px}
+  .pcside{width:160px;flex-shrink:0;border-right:1px solid var(--border);padding:13px 10px;display:flex;flex-direction:column;gap:6px;background:#0a101e}
+  .pcside .it{
+    display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:11px;color:var(--muted);font-size:13.5px;
+  }
+  .pcside .it.on{background:linear-gradient(135deg,rgba(77,125,255,.3),rgba(139,92,246,.3));color:#fff;border:1px solid var(--border2)}
+  .pcmain{flex:1;padding:16px;display:flex;flex-direction:column;gap:13px;min-width:0}
+  .mockcard{background:#121b31;border:1px solid var(--border);border-radius:14px;padding:14px}
+  .mrow{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:9px;color:var(--muted);font-size:13.5px}
+  .mrow + .mrow{margin-top:3px}
+  .mrow .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .msel{background:#0d1424;border:1px solid var(--border);border-radius:8px;padding:5px 11px;font-size:12.8px;color:var(--text);white-space:nowrap;overflow:hidden;flex:1}
+  .msw{width:36px;height:19px;border-radius:99px;background:var(--grad);position:relative;flex-shrink:0}
+  .msw::after{content:'';position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#fff}
+  .msw.off{background:#2a3654}.msw.off::after{right:auto;left:2px}
+  .mocktabs{display:inline-flex;background:#0d1424;border:1px solid var(--border);border-radius:11px;padding:4px;gap:4px;margin-bottom:10px}
+  .mocktabs .t{padding:6px 14px;border-radius:8px;font-size:12.8px;color:var(--muted);white-space:nowrap}
+  .mocktabs .t.on{background:var(--grad);color:#fff}
+  .mbtn{
+    display:inline-flex;align-items:center;gap:7px;background:#0d1424;border:1px solid var(--border);
+    border-radius:10px;padding:7px 13px;font-size:12.8px;color:var(--text);white-space:nowrap
+  }
+  .recbig{
+    width:96px;height:96px;border-radius:50%;margin:10px auto;
+    background:radial-gradient(circle at 35% 30%,#ff7080,#e03050);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;
+    animation:ringpulse 2.4s ease-in-out infinite;
+    position:relative;
+  }
+  .recbig .n{position:absolute;top:-3px;right:-5px;margin:0}
+  .mlist .mi{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:11px;background:#121b31;border:1px solid var(--border);margin-top:7px}
+  .mlist .th{width:42px;height:27px;border-radius:6px;background:linear-gradient(135deg,#24345f,#3d2f6b);flex-shrink:0}
+  .mlist .tt{flex:1;min-width:0}
+  .mlist .tt .a{color:var(--text);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mlist .tt .b{color:var(--dim);font-size:11.3px}
+  .pill{font-size:10.5px;padding:3px 10px;border-radius:99px;background:rgba(61,220,132,.15);color:var(--green);border:1px solid rgba(61,220,132,.3);white-space:nowrap}
+
+  /* recording view + widget */
+  .recmock{display:flex;flex-direction:column;align-items:center;gap:11px;padding:30px 16px}
+  .recdot{width:15px;height:15px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .rectime{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}
+  .reclive{font-size:13px;color:var(--muted);background:#0d1424;border:1px solid var(--border);border-radius:11px;padding:8px 15px;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px}
+  .recbtns{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+  .widgetpill{
+    display:flex;align-items:center;gap:12px;
+    background:rgba(13,18,30,.97);border:1px solid rgba(255,84,104,.5);border-radius:19px;
+    padding:13px 17px;box-shadow:0 16px 44px rgba(0,0,0,.6);font-size:13px;width:100%;max-width:420px;margin:0 auto;
+  }
+  .widgetpill .wd{width:12px;height:12px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite;flex-shrink:0}
+  .widgetpill .mid{flex:1;min-width:0}
+  .widgetpill .mid .t1{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+  .widgetpill .mid .t2{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .widgetpill .wb{width:34px;height:34px;border-radius:50%;background:#1e2739;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  .widgetpill .wb.stop{background:rgba(255,84,104,.25);border-color:rgba(255,84,104,.6)}
+
+  /* phone frame */
+  .phone{
+    width:320px;max-width:100%;margin:0 auto;background:#0d1424;border:1px solid var(--border2);
+    border-radius:34px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.55);font-size:13.5px;
+  }
+  .phone .notch{height:26px;display:flex;align-items:center;justify-content:center}
+  .phone .notch i{width:84px;height:6px;border-radius:99px;background:#1e2739;font-size:0}
+  .phone .appbar{display:flex;align-items:center;gap:8px;padding:11px 15px;border-bottom:1px solid var(--border)}
+  .phone .appbar b{font-size:14.5px}
+  .phone .appbar .v{color:var(--dim);font-size:10.5px}
+  .phone .pbody{padding:13px;display:flex;flex-direction:column;gap:10px;min-height:320px;position:relative}
+  .phone .fab{
+    position:absolute;right:15px;bottom:15px;width:54px;height:54px;border-radius:18px;
+    background:#e53935;display:flex;align-items:center;justify-content:center;font-size:23px;
+    box-shadow:0 12px 30px rgba(229,57,53,.5);
+  }
+  .phone .fab .n{position:absolute;top:-7px;right:-7px;margin:0}
+  .pnav{display:flex;border-top:1px solid var(--border);background:#0a101e}
+  .pnav .pi{flex:1;text-align:center;padding:9px 0 11px;color:var(--dim);font-size:10.5px;position:relative}
+  .pnav .pi .ic{font-size:18px;display:block}
+  .pnav .pi.on{color:var(--accent)}
+  .pnav .pi .n{position:absolute;top:3px;right:8px;margin:0;transform:scale(.85)}
+  .pmenu{position:absolute;right:10px;top:40px;background:#1a2440;border:1px solid var(--border2);border-radius:13px;padding:6px;z-index:3;box-shadow:0 16px 36px rgba(0,0,0,.55)}
+  .pmenu .mi2{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:9px;color:var(--text);font-size:12.3px;white-space:nowrap}
+  .ptabs{display:flex;border-bottom:1px solid var(--border);margin:-3px -13px 8px}
+  .ptabs .pt{flex:1;text-align:center;padding:9px 0;color:var(--dim);font-size:12.3px;position:relative}
+  .ptabs .pt.on{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+  .ptabs .pt .n{position:absolute;top:2px;right:5px;margin:0;transform:scale(.8)}
+  .banner{background:rgba(255,180,84,.12);border:1px solid rgba(255,180,84,.3);border-radius:12px;padding:9px 12px;color:var(--amber);font-size:11.8px}
+  .sumline{
+    height:8px;border-radius:5px;
+    background:linear-gradient(90deg,#1e2b4d 25%,#2c3d6b 50%,#1e2b4d 75%);
+    background-size:200% 100%;animation:shimmer 2.6s linear infinite;
+  }
+  .sumline.w60{width:60%}.sumline.w85{width:85%}.sumline.w75{width:75%}
+  @media(max-width:640px){
+    .demo .shots{padding:22px 12px;border-radius:20px}
+    .pcwin{font-size:12px}
+    .pcside{width:112px;padding:9px 6px}
+    .pcside .it{font-size:11.5px;padding:7px 8px;gap:6px}
+    .pcmain{padding:10px;gap:9px}
+    .mrow{font-size:11.5px;gap:7px}
+    .msel{font-size:10.8px}
+    .mocktabs .t{font-size:11px;padding:5px 10px}
+    .mbtn{font-size:10.8px;padding:5px 9px}
+    .recbig{width:78px;height:78px;font-size:15px}
+  }
+
+  /* settings table */
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:11px 15px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--text);font-weight:700;background:var(--card2);font-size:13.5px}
+  td{color:var(--muted)}
+  td b{color:var(--text)}
+  td .ic{margin-right:7px}
+  .tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:15px;background:var(--card)}
+
+  /* FAQ */
+  details{
+    background:var(--card);border:1px solid var(--border);border-radius:15px;
+    margin-bottom:11px;overflow:hidden;transition:border-color .2s;
+  }
+  details:hover{border-color:var(--border2)}
+  details summary{
+    cursor:pointer;padding:16px 22px;font-weight:600;font-size:15.5px;list-style:none;
+    display:flex;align-items:center;gap:12px;
+  }
+  details summary::before{
+    content:'＋';color:#fff;font-weight:700;font-size:14px;flex-shrink:0;
+    width:26px;height:26px;border-radius:9px;background:var(--grad);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  details[open] summary::before{content:'－'}
+  details summary::-webkit-details-marker{display:none}
+  details .body{padding:0 22px 18px 60px;color:var(--muted);font-size:14.8px}
+  details .body b{color:var(--text)}
+
+  .callout{
+    border:1px solid rgba(255,180,84,.35);background:rgba(255,180,84,.07);
+    border-radius:14px;padding:14px 20px;margin:20px 0;
+    color:var(--muted);font-size:14.8px;display:flex;gap:12px;align-items:flex-start;
+  }
+  .callout .ci{font-size:18px;flex-shrink:0}
+  .callout.blue{border-color:rgba(91,140,255,.35);background:rgba(91,140,255,.07)}
+  .callout.green{border-color:rgba(61,220,132,.35);background:rgba(61,220,132,.07)}
+  .callout b{color:var(--text)}
+
+  footer{border-top:1px solid var(--border);padding:38px 22px;text-align:center;color:var(--dim);font-size:13.5px}
+  footer b{color:var(--muted)}
+
+  #toTop{
+    position:fixed;right:22px;bottom:22px;z-index:80;width:44px;height:44px;border-radius:14px;
+    background:var(--grad);color:#fff;border:none;font-size:18px;cursor:pointer;
+    box-shadow:0 10px 26px rgba(91,110,255,.4);opacity:0;pointer-events:none;transition:.3s;
+  }
+  #toTop.show{opacity:1;pointer-events:auto}
+
+  @media(max-width:640px){
+    section{padding:48px 0}
+    .hero .btns .btn{width:100%;justify-content:center}
+    details .body{padding-left:22px}
+    .pcside{width:98px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="inner">
+    <span class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="cursor:pointer" title="Back to top">🎙️ Meeting <span class="grad">Summary</span></span>
+    <div class="links" id="navlinks">
+      <a href="#start"><span class="bn">শুরু করুন</span><span class="en">Get started</span></a>
+      <a href="#pc"><span class="bn">PC অ্যাপ</span><span class="en">PC app</span></a>
+      <a href="#android"><span class="bn">Android অ্যাপ</span><span class="en">Android app</span></a>
+      <a href="#share"><span class="bn">শেয়ারিং</span><span class="en">Sharing</span></a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="langswitch" onclick="toggleLang()" role="button" title="বাংলা / English">
+      <span class="opt bnopt">বাংলা</span>
+      <span class="opt enopt">English</span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="inner">
+    <div class="badge"><span class="dot"></span><span class="bn">PC + Android · v1.1.0 · সম্পূর্ণ ফ্রি</span><span class="en">PC + Android · v1.1.0 · completely free</span></div>
+    <h1><span class="bn">মিটিং রেকর্ড করুন,<br/><span class="grad">বাকিটা AI করে দেবে</span></span><span class="en">Record the meeting,<br/><span class="grad">AI does the rest</span></span></h1>
+    <p class="sub">
+      <span class="bn">Teams / Google Meet / Zoom কিংবা সামনাসামনি — যেকোনো মিটিং রেকর্ড করলেই পেয়ে যাবেন স্পিকার-আলাদা transcript, গোছানো সারসংক্ষেপ, সিদ্ধান্ত আর করণীয়র তালিকা। সব ডেটা থাকে আপনার নিজের ডিভাইসে।</span>
+      <span class="en">Teams / Google Meet / Zoom or in-person — record any meeting and get a speaker-labelled transcript, a clean summary, decisions and action items. All data stays on your own device.</span>
+    </p>
+    <div class="btns">
+      <a class="btn primary" href="https://drive.usercontent.google.com/download?id=1MMMckdZMFZ6kgBoP8kOwLhamxFPPvBzA&amp;export=download&amp;confirm=t">🖥️ <span class="bn">PC অ্যাপ ডাউনলোড</span><span class="en">Download for PC</span></a>
+      <a class="btn ghost" href="https://drive.usercontent.google.com/download?id=11RahldovxrFzWeIx61A7x4XC-iNZEkvL&amp;export=download&amp;confirm=t">🤖 <span class="bn">Android APK ডাউনলোড</span><span class="en">Download Android APK</span></a>
+    </div>
+    <p class="note"><span class="bn">Windows 10/11 (64-bit) · Android 9+ · ফ্রি Gemini API key লাগবে (২ মিনিটে হয়ে যায়)</span><span class="en">Windows 10/11 (64-bit) · Android 9+ · needs a free Gemini API key (takes 2 minutes)</span></p>
+    <div class="stats">
+      <div class="stat"><b>🔒 100%</b><span class="bn">ডেটা আপনার ডিভাইসে</span><span class="en">data on your device</span></div>
+      <div class="stat"><b>🗣️ বাংলা + English</b><span class="bn">মিশ্র কথাও বোঝে</span><span class="en">mixed speech understood</span></div>
+      <div class="stat"><b>⚡ Live</b><span class="bn">মিটিং চলতেই transcript</span><span class="en">transcript while you talk</span></div>
+      <div class="stat"><b>💸 ৳0</b><span class="bn">ফ্রি Gemini key-তেই চলে</span><span class="en">runs on the free Gemini tier</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section>
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow"><span class="bn">কীভাবে কাজ করে</span><span class="en">How it works</span></span>
+    <h2 class="sec"><span class="bn">তিন ধাপেই মিটিং থেকে মিনিটস</span><span class="en">From meeting to minutes in three steps</span></h2>
+    <p class="lead"><span class="bn">রেকর্ড চলাকালেই কাজ শুরু হয়ে যায় — Stop চাপার একটু পরেই সব রেডি।</span><span class="en">Processing starts while you're still recording — everything is ready moments after you stop.</span></p></div>
+    <div class="timeline">
+      <div class="tstep rv"><div class="tnum">১</div><div>
+        <h4><span class="bn">⏺️ রেকর্ড করুন</span><span class="en">⏺️ Record</span></h4>
+        <p><span class="bn">PC-তে স্ক্রিন + মিটিংয়ের সবার ভয়েস + আপনার মাইক একসাথে রেকর্ড হয়। মোবাইলে মাইক দিয়ে রেকর্ড হয় — ফোন লক থাকলেও চলে। আগের রেকর্ড করা ফাইলও import করা যায়।</span>
+        <span class="en">On PC the screen + everyone's voice + your mic are captured together. On Android it records through the mic — even with the phone locked. You can also import an existing file.</span></p>
+      </div></div>
+      <div class="tstep rv"><div class="tnum">২</div><div>
+        <h4><span class="bn">🤖 AI ট্রান্সক্রাইব করে</span><span class="en">🤖 AI transcribes</span></h4>
+        <p><span class="bn">মিটিং চলতেই ২ মিনিটের অংশে ভাগ করে transcript হতে থাকে — <b>কে কী বলল</b> স্পিকার আলাদা করে, বাংলা-ইংরেজি মিশ্র বাক্যও নিখুঁতভাবে। স্ক্রিনে দেখানো স্লাইড/ডকুমেন্টের নোটও রাখে (PC)।</span>
+        <span class="en">The audio is transcribed in 2-minute chunks as the meeting runs — <b>who said what</b>, with speakers separated, even for mixed Bangla-English sentences. On PC it also notes what was shown on screen.</span></p>
+      </div></div>
+      <div class="tstep rv"><div class="tnum">৩</div><div>
+        <h4><span class="bn">📝 সারসংক্ষেপ + Ask AI</span><span class="en">📝 Summary + Ask AI</span></h4>
+        <p><span class="bn">TITLE-সহ সারসংক্ষেপ, মূল আলোচনা, সিদ্ধান্ত, করণীয় — নোটিফিকেশনে জানিয়ে দেয়। পরে যেকোনো সময় প্রশ্ন করুন — AI মিটিং ঘেঁটে টাইমস্ট্যাম্পসহ উত্তর দেবে।</span>
+        <span class="en">A titled summary with key points, decisions and action items — you get a notification when it's ready. Ask questions any time later; the AI answers with clickable timestamps.</span></p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GET STARTED / API KEY ============ -->
+<section class="alt" id="start">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow"><span class="bn">সেটআপ</span><span class="en">Setup</span></span>
+    <h2 class="sec"><span class="bn">শুরু করার আগে: ফ্রি API Key নিন</span><span class="en">Before you start: get a free API key</span></h2>
+    <p class="lead"><span class="bn">অ্যাপটা Google-এর Gemini AI ব্যবহার করে — এর জন্য আপনার নিজের একটা <b>ফ্রি API key</b> লাগবে। টাকা লাগে না, কার্ডও লাগে না।</span>
+    <span class="en">The app uses Google's Gemini AI — you need your own <b>free API key</b>. No payment, no card.</span></p></div>
+    <div class="timeline">
+      <div class="tstep rv"><div class="tnum">১</div><div>
+        <h4><span class="bn">Google AI Studio খুলুন</span><span class="en">Open Google AI Studio</span></h4>
+        <p><span class="bn"><a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> — Google অ্যাকাউন্ট দিয়ে লগইন করুন।</span>
+        <span class="en">Go to <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> and sign in with your Google account.</span></p>
+      </div></div>
+      <div class="tstep rv"><div class="tnum">২</div><div>
+        <h4><span class="bn">“Create API key” চেপে key-টা কপি করুন</span><span class="en">Click "Create API key" and copy it</span></h4>
+        <p><span class="bn">key-টা <span class="chip">AIza…</span> দিয়ে শুরু হয়।</span><span class="en">The key starts with <span class="chip">AIza…</span></span></p>
+      </div></div>
+      <div class="tstep rv"><div class="tnum">৩</div><div>
+        <h4><span class="bn">অ্যাপে: Settings → API Keys → পেস্ট</span><span class="en">In the app: Settings → API Keys → paste</span></h4>
+        <p><span class="bn">অ্যাপ নিজেই key চিনে নেবে। <b>টিপস:</b> আলাদা Google অ্যাকাউন্ট দিয়ে ২–৩টা key বানিয়ে সব যোগ করে রাখুন — একটার দৈনিক লিমিট শেষ হলে অ্যাপ অটো পরেরটায় ঘুরে যায়।</span>
+        <span class="en">The app detects it automatically. <b>Tip:</b> make 2–3 keys with different Google accounts and add them all — when one hits its daily limit the app rotates to the next.</span></p>
+      </div></div>
+    </div>
+    <div class="callout green rv"><span class="ci">🔒</span><span><span class="bn"><b>প্রাইভেসি:</b> key আর রেকর্ডিং শুধু আপনার ডিভাইসেই থাকে। অডিও শুধু transcript বানানোর জন্য Google Gemini API-তে যায় — আর কোথাও না, কোনো অ্যাকাউন্টও লাগে না।</span>
+    <span class="en"><b>Privacy:</b> your key and recordings stay on your device. Audio goes to the Google Gemini API only for transcription — nowhere else; no account needed.</span></span></div>
+    <div class="callout rv"><span class="ci">⚖️</span><span><span class="bn"><b>মনে রাখবেন:</b> রেকর্ড করার আগে মিটিংয়ের অংশগ্রহণকারীদের জানিয়ে নিন — এটা ভদ্রতা, অনেক দেশে আইনও।</span>
+    <span class="en"><b>Remember:</b> tell participants before recording — it's good manners, and the law in many places.</span></span></div>
+  </div>
+</section>
+
+<!-- ============ PC GUIDE ============ -->
+<section id="pc">
+  <div class="wrap">
+    <div class="platform rv">
+      <span class="big">🖥️</span>
+      <div>
+        <div class="t"><span class="bn">PC অ্যাপ (Windows)</span><span class="en">PC app (Windows)</span></div>
+        <div class="d"><span class="bn">স্ক্রিন + সিস্টেম অডিও + মাইক — অনলাইন মিটিংয়ের জন্য সেরা। Setup.exe ইনস্টল করুন, বা Portable exe সরাসরি চালান। Windows-এর “protected your PC” এলে More info → Run anyway।</span>
+        <span class="en">Screen + system audio + mic — best for online meetings. Install Setup.exe, or run the portable exe directly. If Windows says "protected your PC": More info → Run anyway.</span></div>
+      </div>
+    </div>
+
+    <!-- ---- home screen mockup ---- -->
+    <div class="rv"><span class="eyebrow"><span class="bn">মূল স্ক্রিন</span><span class="en">Main screen</span></span>
+    <h2 class="sec"><span class="bn">হোম স্ক্রিনের সবকিছু, এক নজরে</span><span class="en">The home screen, explained</span></h2></div>
+    <div class="demo">
+      <div class="shots rv">
+        <div class="pcwin">
+          <div class="tbar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span>Meeting Summary</span></div>
+          <div class="body">
+            <div class="pcside">
+              <div class="it on">🏠 <span class="bn">Home</span><span class="en">Home</span><i class="n">1</i></div>
+              <div class="it">🔍 <span class="bn">Search</span><span class="en">Search</span><i class="n">2</i></div>
+              <div class="it">✨ Ask AI<i class="n">3</i></div>
+              <div class="it">⚙️ <span class="bn">Settings</span><span class="en">Settings</span><i class="n">4</i></div>
+            </div>
+            <div class="pcmain">
+              <div class="mockcard">
+                <div class="mocktabs"><span class="t on">🖥️ Screen<i class="n" style="margin-left:5px">5</i></span><span class="t">🎙️ Only Audio</span></div>
+                <div class="mrow">🖥️ <span class="msel">Display 1 — Entire screen ▾</span><i class="n">6</i></div>
+                <div class="mrow">🔊 <span class="lab">Speaker</span><span class="msw"></span><i class="n">7</i></div>
+                <div class="mrow">🎤 <span class="msel">Default microphone ▾</span><span class="msw"></span><i class="n">8</i></div>
+                <div class="mrow"><span class="mbtn">📁 Import…<i class="n" style="margin-left:5px">9</i></span><span class="mbtn">🎧 Audio test<i class="n" style="margin-left:5px">10</i></span></div>
+                <div class="recbig">REC<i class="n">11</i></div>
+              </div>
+              <div class="mlist">
+                <div class="mrow" style="padding:0 2px"><span class="lab" style="font-weight:700;color:var(--text)">Previous meetings</span><i class="n">12</i></div>
+                <div class="mi"><span class="th"></span><div class="tt"><div class="a">Sprint planning — 18 Jul</div><div class="b">10:31 AM · 42 min</div></div><span class="pill">DONE</span></div>
+                <div class="mi"><span class="th"></span><div class="tt"><div class="a">Client demo feedback</div><div class="b">4:05 PM · 27 min</div></div><span class="pill">DONE</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="legend rv">
+        <div class="li"><i class="n">1</i><p><b>Home</b> — <span class="bn">রেকর্ডার আর আগের সব মিটিংয়ের তালিকা।</span><span class="en">the recorder and your list of past meetings.</span></p></div>
+        <div class="li"><i class="n">2</i><p><b>Search</b> — <span class="bn">সব মিটিংয়ের summary-transcript জুড়ে যেকোনো শব্দ খুঁজুন; রেজাল্টে ক্লিক করলে ঠিক সেই লাইনে চলে যাবেন।</span><span class="en">find any word across every meeting; a result jumps to that exact line.</span></p></div>
+        <div class="li"><i class="n">3</i><p><b>Ask AI</b> — <span class="bn">সব মিটিং জুড়ে প্রশ্ন করুন (“সার্ভার বাজেটের কী সিদ্ধান্ত হয়েছিল?”) — কোন মিটিংয়ে কখন বলা হয়েছিল তা-ও জানায়। 📊 এক ক্লিকে Project report-ও বানায়।</span><span class="en">ask across all meetings ("what did we decide on the server budget?") — it cites which meeting and when. One click builds a 📊 project report.</span></p></div>
+        <div class="li"><i class="n">4</i><p><b>Settings</b> — <span class="bn">API key, ভাষা, summary-র দৈর্ঘ্য, ভয়েস মেমোরি — নিচে বিস্তারিত।</span><span class="en">API keys, language, summary length, voice memory — details below.</span></p></div>
+        <div class="li"><i class="n">5</i><p><b>Screen / Only Audio</b> — <span class="bn">স্ক্রিনসহ রেকর্ড, নাকি শুধু অডিও।</span><span class="en">record with the screen, or audio only.</span></p></div>
+        <div class="li"><i class="n">6</i><p><span class="bn"><b>কোন স্ক্রিন</b> রেকর্ড হবে — মনিটর বা নির্দিষ্ট উইন্ডো (পুরো মনিটর নেওয়াই নিরাপদ)।</span><span class="en"><b>Which screen</b> to record — a monitor or one window (a full monitor is safest).</span></p></div>
+        <div class="li"><i class="n">7</i><p><b>Speaker</b> — <span class="bn">মিটিংয়ের সবার ভয়েস (সিস্টেম অডিও)। এটা অন না থাকলে অন্যদের কথা রেকর্ড হবে না!</span><span class="en">everyone's voice (system audio). If it's off, the other side won't be recorded!</span></p></div>
+        <div class="li"><i class="n">8</i><p><b>Mic</b> — <span class="bn">আপনার ভয়েস; কোন মাইক্রোফোন ব্যবহার হবে সেটাও বাছা যায় (noise suppression অটো)।</span><span class="en">your voice; pick which microphone to use (noise suppression is automatic).</span></p></div>
+        <div class="li"><i class="n">9</i><p><b>Import</b> — <span class="bn">আগের রেকর্ড করা ভিডিও/অডিও (mp4, mp3, wav…) বা অন্য কারো পাঠানো .mtg ফাইল খুলুন — একই transcript + summary পাবেন।</span><span class="en">open a previously recorded video/audio (mp4, mp3, wav…) or a received .mtg file — same transcript + summary.</span></p></div>
+        <div class="li"><i class="n">10</i><p><b>Audio test</b> — <span class="bn">রেকর্ডের আগে ৫ সেকেন্ডের পরীক্ষা: গান বাজালে Speaker বার, কথা বললে Mic বার নড়বে — দুটো নড়লেই নিশ্চিন্ত।</span><span class="en">a 5-second check before recording: play music (speaker bar) and speak (mic bar) — if both move, you're safe.</span></p></div>
+        <div class="li"><i class="n">11</i><p><b>REC</b> — <span class="bn">রেকর্ডিং শুরু। রেকর্ড হওয়া ডিসপ্লের চারপাশে লাল বর্ডার দেখাবে (রেকর্ডিংয়ে সেটা আসে না)।</span><span class="en">start recording. A red border marks the captured display (it never appears in the recording).</span></p></div>
+        <div class="li"><i class="n">12</i><p><span class="bn"><b>মিটিং তালিকা</b> — থাম্বনেইল, সময়কাল, স্ট্যাটাসসহ; All / 🎬 Video / 🎵 Audio ফিল্টার আর সার্চ বক্স আছে। ক্লিক করলেই মিটিং খুলবে।</span><span class="en"><b>Meeting list</b> — thumbnails, duration and status; filter by All / 🎬 Video / 🎵 Audio, plus a search box. Click to open a meeting.</span></p></div>
+      </div>
+    </div>
+
+    <!-- ---- recording mockup ---- -->
+    <div class="rv" style="margin-top:46px"><span class="eyebrow"><span class="bn">রেকর্ডিং চলাকালে</span><span class="en">While recording</span></span>
+    <h2 class="sec"><span class="bn">রেকর্ডিং স্ক্রিন আর ভাসমান উইজেট</span><span class="en">The recording screen & floating widget</span></h2></div>
+    <div class="demo">
+      <div class="shots rv">
+        <div class="pcwin">
+          <div class="tbar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span>Meeting Summary — Recording</span></div>
+          <div class="recmock">
+            <span class="recdot"></span>
+            <div class="rectime">12:45</div>
+            <div class="reclive">🗣️ “…তাহলে ডেলিভারি ডেট আগামী বৃহস্পতিবার ফাইনাল…” <i class="n" style="transform:scale(.85)">1</i></div>
+            <div class="recbtns">
+              <span class="mbtn">🎤 Mute mic<i class="n" style="margin-left:5px">2</i></span>
+              <span class="mbtn">⏸ Pause<i class="n" style="margin-left:5px">3</i></span>
+              <span class="mbtn" style="border-color:rgba(255,84,104,.5);color:#ff8a97">■ Stop<i class="n" style="margin-left:5px">4</i></span>
+            </div>
+          </div>
+        </div>
+        <div class="widgetpill">
+          <span class="wd"></span>
+          <div class="mid"><div class="t1">12:45</div><div class="t2">…ডেলিভারি ডেট বৃহস্পতিবার…</div></div>
+          <span class="wb">🎤</span><span class="wb">⏸</span><span class="wb stop">■</span>
+          <i class="n">5</i>
+        </div>
+      </div>
+      <div class="legend rv">
+        <div class="li"><i class="n">1</i><p><span class="bn"><b>লাইভ transcript</b> — মিটিং চলতেই শেষ কথাগুলো দেখা যায়; বুঝবেন AI ঠিকঠাক শুনছে।</span><span class="en"><b>Live transcript</b> — the latest words appear while the meeting runs, so you know the AI is hearing fine.</span></p></div>
+        <div class="li"><i class="n">2</i><p><b>Mute mic</b> — <span class="bn">নিজের ভয়েস সাময়িক বন্ধ (অন্যদের আওয়াজ আর স্ক্রিন চলতে থাকে)।</span><span class="en">temporarily silence your own voice (others + screen keep recording).</span></p></div>
+        <div class="li"><i class="n">3</i><p><b>Pause / Resume</b> — <span class="bn">বিরতির সময়টা রেকর্ডিং আর transcript-এ আসে না।</span><span class="en">the paused time never enters the recording or transcript.</span></p></div>
+        <div class="li"><i class="n">4</i><p><b>Stop</b> — <span class="bn">রেকর্ডিং শেষ; একটু পরই summary রেডি হয়ে নোটিফিকেশন আসবে।</span><span class="en">finish; the summary notification arrives moments later.</span></p></div>
+        <div class="li"><i class="n">5</i><p><span class="bn"><b>ভাসমান উইজেট</b> — সব উইন্ডোর উপরে ছোট্ট পিল: টাইমার, লাইভ লাইন, Mute/Pause/Stop। মিটিং অ্যাপে ফুলস্ক্রিন থাকলেও হাতের কাছে; রেকর্ডিংয়ে এটা কখনো দেখা যায় না। টেনে যেকোনো জায়গায় সরানো যায়।</span><span class="en"><b>Floating widget</b> — a tiny pill above all windows: timer, live line, mute/pause/stop. Always at hand even in a fullscreen meeting; it never appears in the recording. Drag it anywhere.</span></p></div>
+        <div class="li"><i class="n" style="background:linear-gradient(135deg,#e5a03a,#e56a3a)">💡</i><p><span class="bn"><b>মিটিং রিমাইন্ডার:</b> Teams/Meet/Zoom-এ কল শুরু হলে অ্যাপ নিজেই জিজ্ঞেস করে — “রেকর্ড করবেন?” আর মিটিং শেষ মনে হলে — “থামাবেন?”</span><span class="en"><b>Meeting reminder:</b> when a Teams/Meet/Zoom call starts the app asks — "record this?" — and when the meeting seems over, "stop now?"</span></p></div>
+      </div>
+    </div>
+
+    <!-- ---- detail mockup ---- -->
+    <div class="rv" style="margin-top:46px"><span class="eyebrow"><span class="bn">মিটিং খুললে</span><span class="en">Inside a meeting</span></span>
+    <h2 class="sec"><span class="bn">মিটিং ডিটেইল — প্রতিটা বাটনের কাজ</span><span class="en">Meeting detail — every button explained</span></h2></div>
+    <div class="demo">
+      <div class="shots rv">
+        <div class="pcwin">
+          <div class="tbar"><span class="c r"></span><span class="c y"></span><span class="c g"></span><span>Sprint planning — 18 Jul</span></div>
+          <div style="padding:12px">
+            <div class="mrow" style="flex-wrap:wrap;gap:6px;padding:0 0 8px">
+              <span class="mbtn">▶ Play<i class="n" style="margin-left:5px">1</i></span>
+              <span class="mbtn">📤 Share<i class="n" style="margin-left:5px">2</i></span>
+              <span class="mbtn">⬇️ Export<i class="n" style="margin-left:5px">3</i></span>
+              <span class="mbtn">📁 Files<i class="n" style="margin-left:5px">4</i></span>
+              <span class="mbtn">🗑️ Delete</span>
+              <span class="mbtn" style="opacity:.65">🔧 Fix<i class="n" style="margin-left:5px">5</i></span>
+            </div>
+            <div class="mocktabs" style="margin-bottom:10px">
+              <span class="t on">Summary<i class="n" style="margin-left:5px">6</i></span>
+              <span class="t">Transcript<i class="n" style="margin-left:5px">7</i></span>
+              <span class="t">Screen notes<i class="n" style="margin-left:5px">8</i></span>
+              <span class="t">✨ Ask AI<i class="n" style="margin-left:5px">9</i></span>
+            </div>
+            <div class="mockcard">
+              <div style="font-weight:700;font-size:12px;margin-bottom:7px">📝 <span class="bn">সারসংক্ষেপ</span><span class="en">Overview</span></div>
+              <div class="sumline w85"></div><div style="height:6px"></div>
+              <div class="sumline w75"></div><div style="height:6px"></div>
+              <div class="sumline w60"></div>
+              <div style="margin-top:10px;font-weight:700;font-size:12px">✅ <span class="bn">সিদ্ধান্ত</span><span class="en">Decisions</span> · 📌 <span class="bn">করণীয়</span><span class="en">Action items</span></div>
+              <div style="height:6px"></div><div class="sumline w75"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="legend rv">
+        <div class="li"><i class="n">1</i><p><b>Play</b> — <span class="bn">পুরো রেকর্ডিং প্লে; transcript-এর <b>যেকোনো লাইনে ক্লিক</b> করলে ঠিক সেই মুহূর্ত থেকে বাজবে, লাইনটা কারাওকের মতো হাইলাইট হয়ে চলতে থাকবে।</span><span class="en">play the recording; <b>click any transcript line</b> to jump to that exact moment — the current line highlights karaoke-style.</span></p></div>
+        <div class="li"><i class="n">2</i><p><b>Share</b> — <span class="bn">.mtg ফাইল সেভ করুন বা একই Wi-Fi-এর অন্য ডিভাইসে সরাসরি পাঠান (নিচে “শেয়ারিং” দেখুন)।</span><span class="en">save an .mtg file or beam to a device on the same Wi-Fi (see "Sharing" below).</span></p></div>
+        <div class="li"><i class="n">3</i><p><b>Export</b> — <span class="bn">summary + transcript একটা Markdown/টেক্সট ফাইলে — ডকুমেন্ট বা চ্যাটে দেওয়ার জন্য।</span><span class="en">summary + transcript as a Markdown/text file — for docs or chat.</span></p></div>
+        <div class="li"><i class="n">4</i><p><b>Files</b> — <span class="bn">এই মিটিংয়ের রেকর্ডিং ফাইলগুলোর ফোল্ডার খোলে।</span><span class="en">opens the folder holding this meeting's recording files.</span></p></div>
+        <div class="li"><i class="n">5</i><p><b>Retry / Fix transcript</b> — <span class="bn">কোনো অংশ ব্যর্থ হলে 🔄 Retry শুধু সেটুকুই আবার চালায় (রেকর্ডিং হারায় না); 🔧 Fix একই কথার অহেতুক লুপ পরিষ্কার করে।</span><span class="en">🔄 Retry reruns only the failed chunks (nothing is lost); 🔧 Fix cleans up repeated-line glitches.</span></p></div>
+        <div class="li"><i class="n">6</i><p><b>Summary</b> — <span class="bn">সারসংক্ষেপ, মূল আলোচনা, সিদ্ধান্ত, করণীয় — টাইমস্ট্যাম্পসহ। 📋 Copy আর ↻ Regenerate (নাম/এডিটসহ নতুন করে লেখা) বাটন আছে; কে কতক্ষণ বলেছে তার Talk-time চার্টও।</span><span class="en">overview, key points, decisions, action items — with timestamps. Has 📋 Copy and ↻ Regenerate (rewrites with your edits and names), plus a talk-time chart.</span></p></div>
+        <div class="li"><i class="n">7</i><p><b>Transcript</b> — <span class="bn">লাইনে <b>ডাবল-ক্লিক</b> = টেক্সট এডিট; <b>স্পিকারের নামে ক্লিক</b> = আসল নাম দিন (ভয়েসটাও train হয়ে যায় — পরের মিটিংয়ে অটো চিনবে); <kbd>Ctrl+F</kbd> = খোঁজা।</span><span class="en"><b>double-click</b> a line to edit it; <b>click a speaker label</b> to set a real name (the voice is trained — recognized automatically next time); <kbd>Ctrl+F</kbd> to search.</span></p></div>
+        <div class="li"><i class="n">8</i><p><b>Screen notes</b> — <span class="bn">মিটিংয়ে দেখানো স্লাইড/ডকুমেন্ট/শিটের নোট — স্ক্রিনের লেখা OCR করে সঠিক সংখ্যাগুলোও রাখা হয়।</span><span class="en">notes on slides/documents shown in the meeting — on-screen text is OCR'd so exact numbers survive.</span></p></div>
+        <div class="li"><i class="n">9</i><p><b>Ask AI</b> — <span class="bn">এই মিটিং নিয়ে চ্যাট; উত্তরের [12:34] টাইমস্ট্যাম্পে ক্লিক করলেই সেই মুহূর্তে চলে যাবেন।</span><span class="en">chat about this meeting; click a [12:34] timestamp in the answer to jump there.</span></p></div>
+      </div>
+    </div>
+
+    <!-- ---- PC settings ---- -->
+    <div class="rv" style="margin-top:46px"><span class="eyebrow">Settings</span>
+    <h2 class="sec"><span class="bn">PC Settings — কোন অপশনের কী কাজ</span><span class="en">PC Settings — what each option does</span></h2></div>
+    <div class="tablewrap rv"><table>
+      <tr><th style="width:30%"><span class="bn">অপশন</span><span class="en">Option</span></th><th><span class="bn">কাজ</span><span class="en">What it does</span></th></tr>
+      <tr><td><span class="ic">🌐</span><b><span class="bn">App language</span><span class="en">App language</span></b></td><td><span class="bn">অ্যাপের UI — English বা বাংলা</span><span class="en">The app's UI — English or Bangla</span></td></tr>
+      <tr><td><span class="ic">🔑</span><b>API Keys</b></td><td><span class="bn">Gemini/Groq key যোগ করুন — একাধিক দিলে লিমিট শেষে অটো রোটেশন; কোন key সচল/লিমিটেড তা-ও দেখায়</span><span class="en">Add Gemini/Groq keys — several rotate automatically on rate-limits; shows each key's status</span></td></tr>
+      <tr><td><span class="ic">🗣️</span><b>People (voice memory)</b></td><td><span class="bn">একজনের গলা ১০–২০ সেকেন্ড train করালে পরের সব মিটিংয়ে তার নাম অটো বসে</span><span class="en">Train a voice for 10–20s once — future meetings label that person automatically</span></td></tr>
+      <tr><td><span class="ic">📖</span><b>Custom vocabulary</b></td><td><span class="bn">আপনার কোম্পানি/প্রোডাক্টের শব্দ লিখে রাখুন — transcript-এ ঠিক ওই বানানে আসবে</span><span class="en">Your company/product terms — transcribed with exactly that spelling</span></td></tr>
+      <tr><td><span class="ic">🧠</span><b><span class="bn">How the AI reads the screen</span><span class="en">How the AI reads the screen</span></b></td><td><span class="bn"><b>Smart</b> (recommended): অডিও + মূল স্ক্রিনশট + OCR — ~৮× কম খরচ · <b>Full video</b>: প্রতি ফ্রেম, সবচেয়ে বিস্তারিত</span><span class="en"><b>Smart</b> (recommended): audio + key screenshots + OCR — ~8× cheaper · <b>Full video</b>: every frame, most detail</span></td></tr>
+      <tr><td><span class="ic">🔔</span><b><span class="bn">Meeting reminder</span><span class="en">Meeting reminder</span></b></td><td><span class="bn">মিটিং শুরু/শেষ টের পেলে নোটিফিকেশন — অন/অফ</span><span class="en">Notify when a meeting starts/ends — on/off</span></td></tr>
+      <tr><td><span class="ic">🏷️</span><b><span class="bn">Speaker names from screen</span><span class="en">Speaker names from screen</span></b></td><td><span class="bn">মিটিং অ্যাপের speaking-indicator দেখে আসল নাম বসাবে কি না</span><span class="en">Whether to take real names from the meeting app's speaking indicator</span></td></tr>
+      <tr><td><span class="ic">🌍</span><b><span class="bn">Summary language</span><span class="en">Summary language</span></b></td><td><span class="bn">Auto (মিটিংয়ের ভাষা) / বাংলা / English</span><span class="en">Auto (the meeting's language) / Bangla / English</span></td></tr>
+      <tr><td><span class="ic">📏</span><b><span class="bn">Summary detail</span><span class="en">Summary detail</span></b></td><td><span class="bn"><b>Shortest</b> (~৩০০ শব্দ — শুধু দরকারি) · <b>Short</b> (~৫০০ শব্দ) · <b>Detailed</b> (পূর্ণাঙ্গ মিনিটস)। বদলে Regenerate চাপলে আগের মিটিংও নতুন দৈর্ঘ্যে লেখা হয়</span><span class="en"><b>Shortest</b> (~300 words — essentials only) · <b>Short</b> (~500 words) · <b>Detailed</b> (full minutes). Change it, press Regenerate, and old meetings rewrite at the new length</span></td></tr>
+      <tr><td><span class="ic">⏱️</span><b><span class="bn">Chunk length</span><span class="en">Chunk length</span></b></td><td><span class="bn">২ মিনিট (summary সবচেয়ে দ্রুত) / ৫ / ১০</span><span class="en">2 minutes (fastest summary) / 5 / 10</span></td></tr>
+      <tr><td><span class="ic">📁</span><b><span class="bn">Recordings folder</span><span class="en">Recordings folder</span></b></td><td><span class="bn">রেকর্ডিং কোন ফোল্ডারে সেভ হবে</span><span class="en">Where recordings are saved</span></td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ ANDROID GUIDE ============ -->
+<section class="alt" id="android">
+  <div class="wrap">
+    <div class="platform rv">
+      <span class="big">🤖</span>
+      <div>
+        <div class="t"><span class="bn">Android অ্যাপ</span><span class="en">Android app</span></div>
+        <div class="d"><span class="bn">মাইক দিয়ে রেকর্ড — সামনাসামনি মিটিং আর ফোনে জয়েন করা কলের জন্য। APK ট্যাপ করে “Allow from this source” দিয়ে ইনস্টল করুন; মাইক্রোফোন আর নোটিফিকেশনের অনুমতি দিন।</span>
+        <span class="en">Records through the mic — for in-person meetings and calls joined on the phone. Tap the APK, choose "Allow from this source", install; grant mic + notification permissions.</span></div>
+      </div>
+    </div>
+
+    <div class="rv"><span class="eyebrow"><span class="bn">মূল স্ক্রিন</span><span class="en">Main screen</span></span>
+    <h2 class="sec"><span class="bn">হোম স্ক্রিন আর মেনু</span><span class="en">Home screen & menus</span></h2></div>
+    <div class="demo">
+      <div class="shots rv">
+        <div class="phone">
+          <div class="notch"><i>.</i></div>
+          <div class="appbar"><b>Meeting Summary</b><span class="v">v1.1.0</span><span style="margin-left:auto">⋮<i class="n" style="margin-left:4px">1</i></span></div>
+          <div class="pbody">
+            <div class="pmenu">
+              <div class="mi2">🎵 <span class="bn">অডিও Import</span><span class="en">Import audio</span></div>
+              <div class="mi2">📥 <span class="bn">Nearby গ্রহণ</span><span class="en">Receive nearby</span></div>
+              <div class="mi2">📂 <span class="bn">মিটিং (.mtg) Import</span><span class="en">Import meeting (.mtg)</span></div>
+            </div>
+            <div class="banner">🔑 <span class="bn">আগে Settings-এ API key দিন — ট্যাপ করলেই চলে যাবে</span><span class="en">Add an API key in Settings first — tap to go</span><i class="n" style="margin-left:5px;transform:scale(.8)">2</i></div>
+            <div class="mlist" style="margin-top:26px">
+              <div class="mi"><span class="th"></span><div class="tt"><div class="a">Team standup — 19 Jul</div><div class="b">9:15 AM · 18 min</div></div><span class="pill">DONE</span></div>
+              <div class="mi"><span class="th"></span><div class="tt"><div class="a">Client call</div><div class="b">3:40 PM · 32 min</div></div><span class="pill">DONE</span></div>
+              <i class="n" style="margin:4px auto 0">3</i>
+            </div>
+            <div class="fab">🎙️<i class="n">4</i></div>
+          </div>
+          <div class="pnav">
+            <div class="pi on"><span class="ic">🏠</span><span class="bn">হোম</span><span class="en">Home</span><i class="n">5</i></div>
+            <div class="pi"><span class="ic">🔍</span><span class="bn">খুঁজুন</span><span class="en">Search</span><i class="n">6</i></div>
+            <div class="pi"><span class="ic">✨</span>Ask<i class="n">7</i></div>
+            <div class="pi"><span class="ic">⚙️</span><span class="bn">সেটিংস</span><span class="en">Settings</span><i class="n">8</i></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend rv">
+        <div class="li"><i class="n">1</i><p><span class="bn"><b>⋮ মেনু</b> — তিনটা কাজ: <b>অডিও Import</b> (আগের রেকর্ডিং থেকে summary), <b>Receive nearby</b> (একই Wi-Fi-এর PC/ফোন থেকে মিটিং গ্রহণ), <b>Import meeting</b> (.mtg ফাইল খোলা)।</span><span class="en"><b>⋮ menu</b> — three actions: <b>Import audio</b> (summarize an old recording), <b>Receive nearby</b> (accept a meeting from a PC/phone on the same Wi-Fi), <b>Import meeting</b> (open an .mtg file).</span></p></div>
+        <div class="li"><i class="n">2</i><p><span class="bn"><b>Key ব্যানার</b> — API key দেওয়া না থাকলে এই মনে করিয়ে দেওয়া ব্যানার দেখায়; ট্যাপ করলেই Settings।</span><span class="en"><b>Key banner</b> — shows until you add an API key; tapping it opens Settings.</span></p></div>
+        <div class="li"><i class="n">3</i><p><span class="bn"><b>মিটিং তালিকা</b> — সময়, দৈর্ঘ্য, স্ট্যাটাসসহ; ট্যাপ = খোলা, লং-প্রেস = ডিলিট।</span><span class="en"><b>Meeting list</b> — time, duration, status; tap to open, long-press to delete.</span></p></div>
+        <div class="li"><i class="n">4</i><p><span class="bn"><b>🎙️ লাল বাটন</b> — রেকর্ডিং শুরু। ফোন লক করলেও চলে; সামনাসামনি মিটিংয়ে ফোনটা টেবিলের মাঝে রাখুন। কলে ব্যস্ত হলে অটো pause হয়ে আবার resume হয়।</span><span class="en"><b>🎙️ Red button</b> — start recording. Keeps going with the phone locked; for in-person meetings put the phone mid-table. Auto-pauses during phone calls and resumes after.</span></p></div>
+        <div class="li"><i class="n">5</i><p><b><span class="bn">হোম</span><span class="en">Home</span></b> — <span class="bn">রেকর্ডার + মিটিং তালিকা।</span><span class="en">recorder + meeting list.</span></p></div>
+        <div class="li"><i class="n">6</i><p><b><span class="bn">খুঁজুন</span><span class="en">Search</span></b> — <span class="bn">সব মিটিংয়ের ভেতরে শব্দ ধরে খোঁজা; রেজাল্ট ট্যাপ করলে সেই লাইনে যাবেন।</span><span class="en">search inside every meeting; tap a result to jump to that line.</span></p></div>
+        <div class="li"><i class="n">7</i><p><b>Ask</b> — <span class="bn">সব মিটিং জুড়ে AI-কে প্রশ্ন — কোন মিটিংয়ে কখন বলা হয়েছিল তা-ও বলে দেয়।</span><span class="en">ask the AI across all meetings — it cites which meeting and when.</span></p></div>
+        <div class="li"><i class="n">8</i><p><b><span class="bn">সেটিংস</span><span class="en">Settings</span></b> — <span class="bn">API key, ভাষা, summary-র দৈর্ঘ্য, ভয়েস, ব্যাটারি — নিচের টেবিলে বিস্তারিত।</span><span class="en">API keys, language, summary length, voices, battery — detailed in the table below.</span></p></div>
+      </div>
+    </div>
+
+    <div class="rv" style="margin-top:46px"><span class="eyebrow"><span class="bn">মিটিং খুললে</span><span class="en">Inside a meeting</span></span>
+    <h2 class="sec"><span class="bn">মিটিং ডিটেইল (Android)</span><span class="en">Meeting detail (Android)</span></h2></div>
+    <div class="demo">
+      <div class="shots rv">
+        <div class="phone">
+          <div class="notch"><i>.</i></div>
+          <div class="appbar">← <b style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Team standup — 19 Jul</b><span>✏️<i class="n" style="margin-left:3px;transform:scale(.8)">1</i></span><span>📤<i class="n" style="margin-left:3px;transform:scale(.8)">2</i></span></div>
+          <div class="pbody" style="min-height:230px">
+            <div class="ptabs">
+              <div class="pt on"><span class="bn">সারাংশ</span><span class="en">Summary</span><i class="n">3</i></div>
+              <div class="pt">Transcript<i class="n">4</i></div>
+              <div class="pt">✨ Ask<i class="n">5</i></div>
+            </div>
+            <div class="mockcard" style="background:#121b31">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:7px">
+                <span style="font-weight:700;font-size:11px">📝 TITLE: Standup notes</span>
+                <span style="margin-left:auto">📋</span><span>↻<i class="n" style="margin-left:3px;transform:scale(.8)">6</i></span>
+              </div>
+              <div class="sumline w85"></div><div style="height:5px"></div>
+              <div class="sumline w75"></div><div style="height:5px"></div>
+              <div class="sumline w60"></div>
+            </div>
+            <div class="mockcard" style="background:#121b31;display:flex;align-items:center;gap:8px">
+              <span style="width:26px;height:26px;border-radius:50%;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;font-size:11px">▶</span>
+              <div style="flex:1"><div class="sumline w85"></div></div>
+              <span style="font-size:9.5px;color:var(--dim)">1x<i class="n" style="margin-left:3px;transform:scale(.8)">7</i></span>
+            </div>
+          </div>
+          <div class="pnav"><div class="pi on"><span class="ic">🏠</span></div><div class="pi"><span class="ic">🔍</span></div><div class="pi"><span class="ic">✨</span></div><div class="pi"><span class="ic">⚙️</span></div></div>
+        </div>
+      </div>
+      <div class="legend rv">
+        <div class="li"><i class="n">1</i><p><b>✏️ Rename</b> — <span class="bn">মিটিংয়ের নাম বদলান।</span><span class="en">rename the meeting.</span></p></div>
+        <div class="li"><i class="n">2</i><p><b>📤 Share</b> — <span class="bn">তিনটা অপশন: 📡 Nearby-তে পাঠানো, 💾 .mtg ফাইল শেয়ার (WhatsApp/ইমেইল), ⬇️ ফোনে সেভ।</span><span class="en">three options: 📡 send nearby, 💾 share the .mtg file (WhatsApp/email), ⬇️ save to phone.</span></p></div>
+        <div class="li"><i class="n">3</i><p><b><span class="bn">সারাংশ ট্যাব</span><span class="en">Summary tab</span></b> — <span class="bn">TITLE-সহ সারসংক্ষেপ, সিদ্ধান্ত, করণীয়; 📋 কপি বাটন।</span><span class="en">titled summary with decisions and action items; 📋 copy button.</span></p></div>
+        <div class="li"><i class="n">4</i><p><b>Transcript</b> — <span class="bn">লাইনে ট্যাপ = সেখান থেকে প্লে; স্পিকার লেবেলে ট্যাপ = আসল নাম (ভয়েস train হয়ে যায়); লাইনে লং-প্রেস = এডিট।</span><span class="en">tap a line to play from there; tap a speaker label to set a real name (voice gets trained); long-press a line to edit.</span></p></div>
+        <div class="li"><i class="n">5</i><p><b>Ask</b> — <span class="bn">এই মিটিং নিয়ে চ্যাট; উত্তরের টাইমস্ট্যাম্পে ট্যাপ করলে সেই মুহূর্ত বাজবে।</span><span class="en">chat about this meeting; tap a timestamp in the answer to hear that moment.</span></p></div>
+        <div class="li"><i class="n">6</i><p><b>↻ Regenerate</b> — <span class="bn">নাম/এডিট/নতুন Summary-detail সেটিং দিয়ে সারাংশ আবার লেখা।</span><span class="en">rewrite the summary with your edits, names, and the current summary-detail setting.</span></p></div>
+        <div class="li"><i class="n">7</i><p><b><span class="bn">প্লেয়ার</span><span class="en">Player</span></b> — <span class="bn">1x–2x স্পিড; চলার সময় transcript-এর লাইন হাইলাইট হয়।</span><span class="en">1x–2x speed; the current transcript line highlights as it plays.</span></p></div>
+      </div>
+    </div>
+
+    <div class="rv" style="margin-top:46px"><span class="eyebrow">Settings</span>
+    <h2 class="sec"><span class="bn">Android Settings — কোন অপশনের কী কাজ</span><span class="en">Android Settings — what each option does</span></h2></div>
+    <div class="tablewrap rv"><table>
+      <tr><th style="width:30%"><span class="bn">অপশন</span><span class="en">Option</span></th><th><span class="bn">কাজ</span><span class="en">What it does</span></th></tr>
+      <tr><td><span class="ic">🔑</span><b>API Keys</b></td><td><span class="bn">Gemini/Groq key — একাধিক দিলে অটো রোটেশন, স্ট্যাটাসও দেখায়</span><span class="en">Gemini/Groq keys — several rotate automatically, with status shown</span></td></tr>
+      <tr><td><span class="ic">🌐</span><b><span class="bn">App language</span><span class="en">App language</span></b></td><td><span class="bn">অ্যাপের UI English বা বাংলা</span><span class="en">App UI in English or Bangla</span></td></tr>
+      <tr><td><span class="ic">🌍</span><b><span class="bn">Summary language</span><span class="en">Summary language</span></b></td><td><span class="bn">Auto / বাংলা / English</span><span class="en">Auto / Bangla / English</span></td></tr>
+      <tr><td><span class="ic">📏</span><b><span class="bn">Summary detail</span><span class="en">Summary detail</span></b></td><td><span class="bn">Shortest / Short / Detailed — সারাংশ কত বড় হবে</span><span class="en">Shortest / Short / Detailed — how long summaries are</span></td></tr>
+      <tr><td><span class="ic">📖</span><b>Custom vocabulary</b></td><td><span class="bn">আপনার ডোমেইনের শব্দ — বানান হুবহু ঠিক থাকবে</span><span class="en">Your domain terms — spelled exactly right</span></td></tr>
+      <tr><td><span class="ic">🗣️</span><b>People (voice)</b></td><td><span class="bn">ভয়েস train — পরের মিটিংয়ে অটো নাম বসবে</span><span class="en">Voice training — automatic names in later meetings</span></td></tr>
+      <tr><td><span class="ic">✂️</span><b>Trim silence</b></td><td><span class="bn">লম্বা নীরবতা বাদ — আপলোড ছোট ও দ্রুত</span><span class="en">Cuts long silences — smaller, faster uploads</span></td></tr>
+      <tr><td><span class="ic">🔋</span><b><span class="bn">Allow background</span><span class="en">Allow background</span></b></td><td><span class="bn">ব্যাটারি অপটিমাইজেশন বন্ধ করে — লম্বা রেকর্ডিং মাঝপথে থামবে না (Xiaomi/Oppo/Vivo-তে আলাদা করে “No restrictions”-ও দিন)</span><span class="en">Disables battery optimization so long recordings never stop (on Xiaomi/Oppo/Vivo also set "No restrictions")</span></td></tr>
+      <tr><td><span class="ic">🔗</span><b><span class="bn">Share name</span><span class="en">Share name</span></b></td><td><span class="bn">Nearby শেয়ারিংয়ে অন্য ডিভাইস আপনাকে যে নামে দেখবে</span><span class="en">The name other devices see during nearby sharing</span></td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ SHARING ============ -->
+<section id="share">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow"><span class="bn">শেয়ারিং</span><span class="en">Sharing</span></span>
+    <h2 class="sec"><span class="bn">মিটিং শেয়ার করুন — PC ↔ Android</span><span class="en">Share meetings — PC ↔ Android</span></h2>
+    <p class="lead"><span class="bn">পুরো মিটিং — রেকর্ডিং + summary + transcript — একটা <b>.mtg</b> ফাইলে যায়। PC আর Android দুই অ্যাপই ফাইলটা খুলতে পারে। API key বা ভয়েস-ডেটা কখনোই সাথে যায় না।</span>
+    <span class="en">A whole meeting — recording + summary + transcript — travels as one <b>.mtg</b> file that both apps can open. API keys and voice data are never included.</span></p></div>
+    <div class="grid c3">
+      <div class="card rv">
+        <h3><span class="em">📡</span><span class="bn">Nearby (একই Wi-Fi)</span><span class="en">Nearby (same Wi-Fi)</span></h3>
+        <p><span class="bn">দুই ডিভাইসে অ্যাপ খোলা থাকলে একে অপরকে নিজে থেকেই খুঁজে পায়। Share → ডিভাইসের নামে ট্যাপ → অন্য পাশে <b>Accept</b> — ব্যস। পাঠানো-পাওয়ার লাইভ প্রগ্রেস দেখা যায়।</span>
+        <span class="en">With the app open on both devices they find each other automatically. Share → tap the device → the other side hits <b>Accept</b> — done. Live progress on both ends.</span></p>
+      </div>
+      <div class="card rv">
+        <h3><span class="em">💾</span><span class="bn">.mtg ফাইল দিয়ে</span><span class="en">As an .mtg file</span></h3>
+        <p><span class="bn">ফাইল সেভ করে WhatsApp / ইমেইল / পেনড্রাইভ — যেভাবে খুশি পাঠান। অন্য ডিভাইসে অ্যাপের <b>Import</b> দিয়ে খুললেই পুরো মিটিং চলে আসবে।</span>
+        <span class="en">Save the file and send it any way — WhatsApp, email, USB. The other device opens it with <b>Import</b> and gets the whole meeting.</span></p>
+      </div>
+      <div class="card rv">
+        <h3><span class="em">⬇️</span><span class="bn">Export (PC)</span><span class="en">Export (PC)</span></h3>
+        <p><span class="bn">PC অ্যাপে summary + transcript Markdown/টেক্সট ফাইলে export হয় — ডকুমেন্টে জুড়ে দেওয়ার জন্য তৈরি।</span>
+        <span class="en">The PC app exports summary + transcript as Markdown/text — ready to paste into documents.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="rv"><span class="eyebrow">FAQ</span>
+    <h2 class="sec"><span class="bn">সমস্যা ও সমাধান</span><span class="en">Troubleshooting</span></h2></div>
+
+    <details class="rv">
+      <summary><span class="bn">রেকর্ডিংয়ে শব্দ আসেনি / “No speech was detected”</span><span class="en">No sound in the recording / "No speech was detected"</span></summary>
+      <div class="body"><span class="bn">PC-তে রেকর্ডের আগে <b>🎧 Audio test</b> চালান — গান বাজালে Speaker বার, কথা বললে Mic বার নড়তে হবে। <b>Speaker টগল</b> অন আছে কি না দেখুন; হেডফোন বদলালে আবার টেস্ট করুন। Android-এ মাইকের অনুমতি আছে কি না দেখুন।</span>
+      <span class="en">On PC run the <b>🎧 Audio test</b> first — music should move the speaker bar, speech the mic bar. Check the <b>Speaker toggle</b> is on; re-test after switching headphones. On Android verify the mic permission.</span></div>
+    </details>
+    <details class="rv">
+      <summary><span class="bn">“API limit — waiting…” দেখাচ্ছে</span><span class="en">It says "API limit — waiting…"</span></summary>
+      <div class="body"><span class="bn">ফ্রি Gemini key-র দৈনিক লিমিট আছে। অ্যাপ নিজেই অপেক্ষা করে আবার চেষ্টা করে — কিছু করতে হয় না। ঘন ঘন হলে <b>আলাদা Google অ্যাকাউন্ট দিয়ে আরো key</b> বানিয়ে Settings-এ যোগ করুন — অটো রোটেট হবে।</span>
+      <span class="en">Free Gemini keys have a daily quota. The app waits and retries by itself. If it happens often, add <b>more keys made with different Google accounts</b> — they rotate automatically.</span></div>
+    </details>
+    <details class="rv">
+      <summary><span class="bn">কিছু অংশ ব্যর্থ / মিটিং FAILED</span><span class="en">Some chunks failed / meeting shows FAILED</span></summary>
+      <div class="body"><span class="bn">মিটিং খুলে <b>🔄 Retry</b> চাপুন — শুধু ব্যর্থ অংশগুলোই আবার চলে, রেকর্ডিং কখনো হারায় না। API key সচল আছে কি না-ও দেখুন।</span>
+      <span class="en">Open the meeting and hit <b>🔄 Retry</b> — only failed chunks rerun; the recording is never lost. Also check your API key is valid.</span></div>
+    </details>
+    <details class="rv">
+      <summary><span class="bn">সারাংশ খুব ছোট বা খুব বড় লাগছে</span><span class="en">The summary feels too short or too long</span></summary>
+      <div class="body"><span class="bn">Settings → <b>Summary detail</b>: Shortest (~৩০০ শব্দ) / Short (~৫০০ শব্দ) / Detailed (পূর্ণাঙ্গ)। বদলে মিটিং খুলে <b>↻ Regenerate</b> চাপলেই নতুন দৈর্ঘ্যে লিখে দেবে।</span>
+      <span class="en">Settings → <b>Summary detail</b>: Shortest (~300 words) / Short (~500) / Detailed (full). Change it, open the meeting, press <b>↻ Regenerate</b>.</span></div>
+    </details>
+    <details class="rv">
+      <summary><span class="bn">স্পিকারের নাম ভুল / দুজন মিশে গেছে</span><span class="en">Speaker names wrong / two people merged</span></summary>
+      <div class="body"><span class="bn">Transcript-এ স্পিকার লেবেলে ক্লিক/ট্যাপ করে ঠিক নাম দিন — পুরো মিটিংয়ে বসবে, ভয়েসটাও train হবে। Settings → <b>People</b>-এ আগে থেকে সবার ভয়েস train রাখলে ফল সবচেয়ে ভালো।</span>
+      <span class="en">Click/tap the speaker label and set the right name — it applies everywhere and trains the voice. Pre-training voices in Settings → <b>People</b> gives the best results.</span></div>
+    </details>
+    <details class="rv">
+      <summary><span class="bn">বানান/টেকনিক্যাল টার্ম ভুল আসছে</span><span class="en">Spellings / technical terms come out wrong</span></summary>
+      <div class="body"><span class="bn">Settings → <b>Custom vocabulary</b>-তে শব্দগুলো লিখে রাখুন (কমা বা নতুন লাইনে) — transcript-এ হুবহু ওই বানানে আসবে।</span>
+      <span class="en">Add the terms in Settings → <b>Custom vocabulary</b> (comma or newline separated) — they'll be spelled exactly that way.</span></div>
+    </details>
+    <details class="rv">
+      <summary><span class="bn">আমার ডেটা কোথায় থাকে?</span><span class="en">Where does my data live?</span></summary>
+      <div class="body"><span class="bn">রেকর্ডিং, transcript, summary — সব <b>আপনার ডিভাইসেই</b>। কোনো অ্যাকাউন্ট নেই, কোনো সার্ভারে আপলোড নেই; অডিও শুধু transcription-এর সময় Gemini API-তে যায়। PC-তে recordings folder নিজে বেছে দিতে পারেন।</span>
+      <span class="en">Recordings, transcripts, summaries — all <b>on your device</b>. No account, no server uploads; audio goes to the Gemini API only for transcription. On PC you choose the recordings folder.</span></div>
+    </details>
+    <details class="rv">
+      <summary><span class="bn">Android-এ লম্বা রেকর্ডিং মাঝপথে থেমে যায়</span><span class="en">Long recordings stop midway on Android</span></summary>
+      <div class="body"><span class="bn">Settings-এর <b>🔋 Allow background</b> বাটন চাপুন (ব্যাটারি অপটিমাইজেশন বন্ধ হয়)। Xiaomi/Oppo/Vivo-তে ফোনের সেটিংসে অ্যাপটাকে আলাদা করে “No restrictions / Autostart” দিন।</span>
+      <span class="en">Press <b>🔋 Allow background</b> in Settings (disables battery optimization). On Xiaomi/Oppo/Vivo also set the app to "No restrictions / Autostart" in phone settings.</span></div>
+    </details>
+    <details class="rv">
+      <summary><span class="bn">Windows বলছে “Windows protected your PC”</span><span class="en">Windows says "Windows protected your PC"</span></summary>
+      <div class="body"><span class="bn"><b>More info → Run anyway</b> চাপুন — অ্যাপটা নতুন বলে SmartScreen এখনো চেনে না; ক্ষতিকর কিছু নেই।</span>
+      <span class="en">Click <b>More info → Run anyway</b> — SmartScreen just doesn't know the new app yet; nothing is wrong.</span></div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div>🎙️ Meeting <b>Summary</b> · <span class="bn">PC v1.1.0 · Android v1.1.0</span><span class="en">PC v1.1.0 · Android v1.1.0</span></div>
+  <div style="margin-top:6px">© 2026 Md. Rokonujjaman</div>
+</footer>
+
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  function toggleLang(){
+    document.body.classList.toggle('en');
+    document.documentElement.lang = document.body.classList.contains('en') ? 'en' : 'bn';
+    try{localStorage.setItem('msLang', document.documentElement.lang)}catch(e){}
+  }
+  try{ if(localStorage.getItem('msLang')==='en'){ document.body.classList.add('en'); document.documentElement.lang='en'; } }catch(e){}
+
+  // reveal on scroll — every card/step/legend item joins in with a stagger
+  document.querySelectorAll('.legend .li, .grid .card, .steps .step, .timeline .tstep, .tablewrap, details, .platform, .demo .shots').forEach(el=>el.classList.add('rv'));
+  document.querySelectorAll('.legend, .grid, .timeline').forEach(group=>{
+    [...group.children].forEach((el,i)=>{ el.style.transitionDelay = (Math.min(i,7)*90)+'ms'; });
+  });
+  const io = new IntersectionObserver((es)=>{ for(const e of es){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } } },{threshold:0, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  // anything already on screen at load shows immediately
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('.rv').forEach(el=>{
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+    });
+  });
+
+  // scrollspy for the top nav
+  const secs=[...document.querySelectorAll('section[id]')];
+  const links=[...document.querySelectorAll('#navlinks a')];
+  const spy=new IntersectionObserver((es)=>{
+    for(const e of es){ if(e.isIntersecting){
+      links.forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+e.target.id));
+    }}
+  },{rootMargin:'-35% 0px -55% 0px'});
+  secs.forEach(s=>spy.observe(s));
+
+  // back to top
+  addEventListener('scroll',()=>{ document.getElementById('toTop').classList.toggle('show', scrollY>700); },{passive:true});
+</script>
+</body>
+</html>
